@@ -42,84 +42,128 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Design System: Modern Minimalist with Emerald Green
+   Primary: Emerald Green (#10B981) - Trust, growth, communication
+   Secondary: Slate Gray (#1E293B) - Professional, stable
+   Accent: Cyan (#06B6D4) - Energy, innovation
+   Typography: Geist (display) + Inter (body)
+   Philosophy: Minimalist, clean, professional yet approachable
+*/
+
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --radius: 0.65rem;
+  /* Primary colors - Emerald Green palette */
+  --primary: #10B981;
+  --primary-foreground: #F0FDF4;
+  --sidebar-primary: #059669;
+  --sidebar-primary-foreground: #F0FDF4;
+  
+  /* Chart colors using emerald tones */
+  --chart-1: #6EE7B7;
+  --chart-2: #10B981;
+  --chart-3: #059669;
+  --chart-4: #047857;
+  --chart-5: #065F46;
+  
+  /* Border radius - subtle roundness */
+  --radius: 0.5rem;
+  
+  /* Light mode - Clean white background with slate text */
   --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
+  --foreground: oklch(0.18 0.02 260);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
+  --card-foreground: oklch(0.18 0.02 260);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
+  --popover-foreground: oklch(0.18 0.02 260);
+  
+  /* Secondary - Light slate for muted elements */
+  --secondary: oklch(0.96 0.001 260);
+  --secondary-foreground: oklch(0.4 0.01 260);
+  
+  /* Muted - Subtle grays */
+  --muted: oklch(0.93 0.001 260);
+  --muted-foreground: oklch(0.52 0.01 260);
+  
+  /* Accent - Cyan for highlights */
+  --accent: #06B6D4;
+  --accent-foreground: oklch(1 0 0);
+  
+  /* Destructive - Red for errors */
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  
+  /* Borders and inputs */
+  --border: oklch(0.91 0.001 260);
+  --input: oklch(0.91 0.001 260);
+  --ring: #10B981;
+  
+  /* Sidebar */
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.18 0.02 260);
+  --sidebar-accent: #10B981;
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.91 0.001 260);
+  --sidebar-ring: #10B981;
 }
 
 .dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
+  /* Dark mode - Slate background with light text */
+  --primary: #10B981;
+  --primary-foreground: #F0FDF4;
+  --sidebar-primary: #6EE7B7;
+  --sidebar-primary-foreground: #065F46;
+  
+  --background: oklch(0.12 0.01 260);
+  --foreground: oklch(0.95 0.01 260);
+  --card: oklch(0.18 0.01 260);
+  --card-foreground: oklch(0.95 0.01 260);
+  --popover: oklch(0.18 0.01 260);
+  --popover-foreground: oklch(0.95 0.01 260);
+  
+  --secondary: oklch(0.22 0.01 260);
+  --secondary-foreground: oklch(0.75 0.01 260);
+  
+  --muted: oklch(0.28 0.01 260);
+  --muted-foreground: oklch(0.7 0.01 260);
+  
+  --accent: #06B6D4;
+  --accent-foreground: oklch(0.12 0.01 260);
+  
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
+  
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
+  --ring: #10B981;
+  
+  --chart-1: #6EE7B7;
+  --chart-2: #10B981;
+  --chart-3: #059669;
+  --chart-4: #047857;
+  --chart-5: #065F46;
+  
+  --sidebar: oklch(0.18 0.01 260);
+  --sidebar-foreground: oklch(0.95 0.01 260);
+  --sidebar-accent: #6EE7B7;
+  --sidebar-accent-foreground: #065F46;
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --sidebar-ring: #10B981;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
   }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Geist', sans-serif;
+    font-weight: 700;
+  }
+  
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [type="button"]:not(:disabled),
@@ -173,5 +217,20 @@
       padding-right: 2rem;
       max-width: 1280px; /* Standard content width */
     }
+  }
+  
+  /* Emerald gradient divider - signature element */
+  .gradient-divider {
+    @apply h-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-transparent;
+  }
+  
+  /* Glassmorphism card - signature element */
+  .glass-card {
+    @apply backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border border-white/20 dark:border-white/10;
+  }
+  
+  /* Smooth transitions */
+  .transition-smooth {
+    @apply transition-all duration-300 ease-out;
   }
 }
