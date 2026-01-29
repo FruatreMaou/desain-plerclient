@@ -1,5 +1,4 @@
 import express from "express";
-import { createServer } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -8,14 +7,14 @@ const __dirname = path.dirname(__filename);
 
 async function startServer() {
   const app = express();
-  const server = createServer(app);
 
-  // Serve static files from dist/public in production
+  // Determine static path based on environment
   const staticPath =
     process.env.NODE_ENV === "production"
-      ? path.resolve(__dirname, "public")
-      : path.resolve(__dirname, "..", "dist", "public");
+      ? path.resolve(__dirname, "..", "dist")
+      : path.resolve(__dirname, "..", "dist");
 
+  // Serve static files
   app.use(express.static(staticPath));
 
   // Handle client-side routing - serve index.html for all routes
@@ -25,9 +24,26 @@ async function startServer() {
 
   const port = process.env.PORT || 3000;
 
-  server.listen(port, () => {
-    console.log(`Server running on http://localhost:${port}/`);
-  });
+  // Only start server if not in serverless environment
+  if (process.env.VERCEL !== "1") {
+    app.listen(port, () => {
+      console.log(`Server running on http://localhost:${port}/`);
+    });
+  }
 }
 
 startServer().catch(console.error);
+
+export default async (req: any, res: any) => {
+  const app = express();
+
+  const staticPath = path.resolve(__dirname, "..", "dist");
+
+  app.use(express.static(staticPath));
+
+  app.get("*", (_req: any, res: any) => {
+    res.sendFile(path.join(staticPath, "index.html"));
+  });
+
+  return app(req, res);
+};
